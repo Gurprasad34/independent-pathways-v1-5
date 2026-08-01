@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ContactSubmission {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String?
+  service   String?  // Legacy field retained for existing records.
+  message   String?
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+model JobApplication {
+  id                 Int      @id @default(autoincrement())
+  name               String
+  email              String
+  phone              String?
+  position           String
+  experience         String?
+  resumeOriginalName String?  // Legacy field retained for existing records.
+  resumeUrl           String?  // Legacy field retained for existing records.
+  resumeStoredName   String?  // Legacy field retained for existing records.
+  status             String   @default("NEW")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
